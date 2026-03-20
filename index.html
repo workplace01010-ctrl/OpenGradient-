@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGradient TEE Explorer — Secure AI on the Blockchain</title>
+  <meta name="description" content="Discover how OpenGradient uses Trusted Execution Environments (TEEs) to deliver private, tamper-proof AI inference on a decentralized network." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Particle canvas background -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <!-- OpenGradient Logo: interlinked knot/flower icon -->
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4C20 4 14 8 10 12C6 16 4 20 4 20C4 20 8 26 12 30C16 34 20 36 20 36C20 36 26 32 30 28C34 24 36 20 36 20C36 20 32 14 28 10C24 6 20 4 20 4Z" stroke="currentColor" stroke-width="2.2" fill="none"/>
+          <path d="M20 4C20 4 14 8 10 12C6 16 4 20 4 20" stroke="currentColor" stroke-width="2.2" fill="none" opacity="0"/>
+          <ellipse cx="20" cy="20" rx="10" ry="16" stroke="currentColor" stroke-width="2.2" fill="none" transform="rotate(45 20 20)"/>
+          <ellipse cx="20" cy="20" rx="10" ry="16" stroke="currentColor" stroke-width="2.2" fill="none" transform="rotate(-45 20 20)"/>
+          <circle cx="20" cy="20" r="3.5" fill="currentColor"/>
+        </svg>
+        <span>OpenGradient</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#what-are-tees">TEEs</a>
+        <a href="#how-it-works">Architecture</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#comparison">Compare</a>
+        <a href="#get-started">Get Started</a>
+        <a href="https://docs.opengradient.ai/" target="_blank" class="nav-btn">Docs</a>
+      </div>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="section hero-section">
+    <div class="hero-bg-orb hero-orb-1"></div>
+    <div class="hero-bg-orb hero-orb-2"></div>
+    <div class="hero-bg-orb hero-orb-3"></div>
+    <div class="hero-content">
+      <div class="hero-badge fade-in">
+        <span class="badge-dot"></span>
+        Trusted Execution Environments
+      </div>
+      <h1 class="hero-title fade-in delay-1">
+        Discover Secure AI with<br />
+        <span class="gradient-text">OpenGradient TEEs</span>
+      </h1>
+      <p class="hero-subtitle fade-in delay-2">
+        Unlock private, tamper-proof AI workflows on the blockchain.
+        Verifiable inference, cryptographic integrity, zero data leakage.
+      </p>
+      <div class="hero-actions fade-in delay-3">
+        <a href="#get-started" class="btn btn-primary">
+          Get Started with OpenGradient
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="https://docs.opengradient.ai/" target="_blank" class="btn btn-secondary">
+          Read the Docs
+        </a>
+      </div>
+      <div class="hero-stats fade-in delay-4">
+        <div class="stat-item">
+          <span class="stat-number" data-count="99">0</span><span class="stat-suffix">%+</span>
+          <span class="stat-label">Data Leakage Reduction</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="100">0</span><span class="stat-suffix">%</span>
+          <span class="stat-label">Tamper-Proof Execution</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number static">On-Chain</span>
+          <span class="stat-label">Verifiable AI Proofs</span>
+        </div>
+      </div>
+    </div>
+    <!-- Animated shield graphic -->
+    <div class="hero-visual fade-in delay-3">
+      <div class="shield-container">
+        <div class="shield-ring ring-1"></div>
+        <div class="shield-ring ring-2"></div>
+        <div class="shield-ring ring-3"></div>
+        <div class="shield-core">
+          <svg viewBox="0 0 80 80" fill="none" class="shield-icon">
+            <path d="M40 8 L68 22 L68 44 C68 58 56 70 40 76 C24 70 12 58 12 44 L12 22Z" stroke="url(#shieldGrad)" stroke-width="2.5" fill="url(#shieldGrad)" fill-opacity="0.1"/>
+            <path d="M30 40 L37 47 L52 32" stroke="url(#shieldGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="shieldGrad" x1="12" y1="8" x2="68" y2="76"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="orbit-dot dot-1"></div>
+        <div class="orbit-dot dot-2"></div>
+        <div class="orbit-dot dot-3"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scrolling Logos / Partners Bar -->
+  <section class="trust-bar">
+    <div class="trust-bar-inner">
+      <span class="trust-label">Secured By</span>
+      <div class="trust-logos">
+        <div class="trust-logo-track">
+          <span class="trust-item">🔒 Intel SGX</span>
+          <span class="trust-item">🛡️ AMD SEV</span>
+          <span class="trust-item">⛓️ EigenLayer</span>
+          <span class="trust-item">🔐 ARM TrustZone</span>
+          <span class="trust-item">🌐 Ethereum</span>
+          <span class="trust-item">🧠 NVIDIA H100</span>
+          <span class="trust-item">🔒 Intel SGX</span>
+          <span class="trust-item">🛡️ AMD SEV</span>
+          <span class="trust-item">⛓️ EigenLayer</span>
+          <span class="trust-item">🔐 ARM TrustZone</span>
+          <span class="trust-item">🌐 Ethereum</span>
+          <span class="trust-item">🧠 NVIDIA H100</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What are TEEs Section -->
+  <section id="what-are-tees" class="section">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Core Technology</span>
+        <h2>What Are <span class="gradient-text">TEEs</span>?</h2>
+        <p class="section-description">
+          Trusted Execution Environments are hardware-isolated enclaves within modern processors 
+          that protect code and data confidentiality, integrity, and provide cryptographic 
+          attestations to verify execution — even from the machine's own operator.
+        </p>
+      </div>
+      <div class="tee-cards">
+        <div class="tee-card reveal">
+          <div class="tee-card-icon">
+            <svg viewBox="0 0 48 48" fill="none"><rect x="6" y="14" width="36" height="24" rx="4" stroke="currentColor" stroke-width="2"/><path d="M6 22h36" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="30" r="3" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="30" r="3" stroke="currentColor" stroke-width="2"/><path d="M18 8v6M30 8v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Hardware-Level Isolation</h3>
+          <p>Memory and compute are isolated at the CPU level — no software, OS, or hypervisor can access contents inside the enclave.</p>
+        </div>
+        <div class="tee-card reveal delay-1">
+          <div class="tee-card-icon">
+            <svg viewBox="0 0 48 48" fill="none"><path d="M24 4L42 14v12c0 12-8 20-18 24C14 46 6 38 6 26V14L24 4z" stroke="currentColor" stroke-width="2"/><path d="M17 24l5 5 10-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>Cryptographic Attestations</h3>
+          <p>Hardware-signed proofs verify exactly which code ran, with which inputs, and that no tampering occurred — trustless by design.</p>
+        </div>
+        <div class="tee-card reveal delay-2">
+          <div class="tee-card-icon">
+            <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="18" stroke="currentColor" stroke-width="2"/><path d="M24 6v36M6 24h36" stroke="currentColor" stroke-width="2" opacity="0.3"/><circle cx="24" cy="24" r="8" stroke="currentColor" stroke-width="2"/><path d="M18 18l12 12M30 18L18 30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Zero Data Leakage</h3>
+          <p>Prevents data exposure in decentralized setups — prompts, model weights, and responses remain private even from node operators.</p>
+        </div>
+      </div>
+      <!-- Interactive TEE Diagram -->
+      <div class="tee-diagram reveal">
+        <h3 class="diagram-title">How a TEE Enclave Works</h3>
+        <div class="diagram-visual">
+          <div class="diagram-layer diagram-outside">
+            <span class="diagram-layer-label">Untrusted Environment</span>
+            <div class="diagram-layer diagram-os">
+              <span class="diagram-layer-label">Operating System / Hypervisor</span>
+              <div class="diagram-layer diagram-enclave">
+                <span class="diagram-layer-label">🔒 TEE Enclave (Secure)</span>
+                <div class="diagram-enclave-items">
+                  <div class="enclave-item">
+                    <span class="enclave-icon">🧠</span>
+                    <span>AI Model</span>
+                  </div>
+                  <div class="enclave-item">
+                    <span class="enclave-icon">🔑</span>
+                    <span>Encryption Keys</span>
+                  </div>
+                  <div class="enclave-item">
+                    <span class="enclave-icon">📄</span>
+                    <span>User Data</span>
+                  </div>
+                  <div class="enclave-item">
+                    <span class="enclave-icon">📋</span>
+                    <span>Attestation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How OpenGradient Uses TEEs -->
+  <section id="how-it-works" class="section section-gradient">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Architecture</span>
+        <h2>How OpenGradient <span class="gradient-text">Uses TEEs</span></h2>
+        <p class="section-description">
+          OpenGradient routes AI inference requests through a decentralized network of 
+          TEE-based nodes, ensuring every model execution is private, verifiable, 
+          and cryptographically secured on-chain.
+        </p>
+      </div>
+
+      <div class="architecture-flow reveal">
+        <div class="flow-step">
+          <div class="flow-number">01</div>
+          <div class="flow-content">
+            <h3>User Sends Request</h3>
+            <p>An encrypted LLM prompt enters the OpenGradient network through the SDK or API.</p>
+          </div>
+          <div class="flow-connector"></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">02</div>
+          <div class="flow-content">
+            <h3>TEE Node Processes</h3>
+            <p>The request routes to a TEE-secured inference node. Data is decrypted only inside the hardware enclave.</p>
+          </div>
+          <div class="flow-connector"></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">03</div>
+          <div class="flow-content">
+            <h3>Attestation Generated</h3>
+            <p>The TEE produces a cryptographic attestation proving the exact model and code executed without tampering.</p>
+          </div>
+          <div class="flow-connector"></div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-number">04</div>
+          <div class="flow-content">
+            <h3>On-Chain Verification</h3>
+            <p>The attestation and result are anchored on-chain, providing an immutable, verifiable audit trail.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlights-grid">
+        <div class="highlight-card reveal">
+          <div class="highlight-icon">🔗</div>
+          <h4>Verifiable On-Chain AI</h4>
+          <p>Cryptographic proofs anchor every inference result to the blockchain for full auditability.</p>
+        </div>
+        <div class="highlight-card reveal delay-1">
+          <div class="highlight-icon">🔒</div>
+          <h4>Prompt & Response Privacy</h4>
+          <p>User data stays encrypted end-to-end — even node operators cannot see your prompts or outputs.</p>
+        </div>
+        <div class="highlight-card reveal delay-2">
+          <div class="highlight-icon">⛓️</div>
+          <h4>Blockchain Integration</h4>
+          <p>Seamless integration with on-chain model hosting, agent deployment, and smart contract orchestration.</p>
+        </div>
+        <div class="highlight-card reveal delay-3">
+          <div class="highlight-icon">📉</div>
+          <h4>99%+ Leakage Reduction</h4>
+          <p>Research-backed architecture that reduces data leakage risks by over 99% compared to traditional setups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="benefits" class="section">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Advantages</span>
+        <h2>Why Choose <span class="gradient-text">OpenGradient TEEs</span>?</h2>
+        <p class="section-description">
+          From DeFi to enterprise AI, OpenGradient's TEE-secured infrastructure 
+          enables a new class of trustless, verifiable AI applications.
+        </p>
+      </div>
+      <div class="benefits-grid">
+        <div class="benefit-item reveal">
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="16" r="8" stroke="currentColor" stroke-width="2"/><path d="M8 36c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="currentColor" stroke-width="2"/><path d="M28 12l4-4M28 20l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.5"/></svg>
+          </div>
+          <div>
+            <h4>Anonymous Model Hosting</h4>
+            <p>Host and serve AI models without revealing proprietary weights or architectures — full IP protection by default.</p>
+          </div>
+        </div>
+        <div class="benefit-item reveal delay-1">
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 40 40" fill="none"><rect x="6" y="6" width="28" height="28" rx="6" stroke="currentColor" stroke-width="2"/><path d="M14 20l4 4 8-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h4>Tamper-Proof Execution</h4>
+            <p>Every AI inference is cryptographically sealed — results are guaranteed to be authentic and unmodified.</p>
+          </div>
+        </div>
+        <div class="benefit-item reveal delay-2">
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 4L36 14v12c0 8-6 14-16 18C10 40 4 34 4 26V14L20 4z" stroke="currentColor" stroke-width="2"/><path d="M14 20h12M20 14v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h4>Enhanced DeFi Security</h4>
+            <p>Critical financial applications get hardware-grade security guarantees for AI-driven decisions and risk assessments.</p>
+          </div>
+        </div>
+        <div class="benefit-item reveal delay-3">
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2"/><path d="M12 20c0 4.418 3.582 8 8 8s8-3.582 8-8-3.582-8-8-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M20 12v8l6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <h4>Flexible Verification</h4>
+            <p>Choose between TEE attestations or ZKML proofs depending on your performance, privacy, and cost requirements.</p>
+          </div>
+        </div>
+        <div class="benefit-item reveal delay-4">
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M8 20h6l4-8 4 16 4-8h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="2" opacity="0.3"/></svg>
+          </div>
+          <div>
+            <h4>Trustless AI Applications</h4>
+            <p>Build AI agents, autonomous systems, and smart contracts that operate without requiring trust in any single party.</p>
+          </div>
+        </div>
+        <div class="benefit-item reveal delay-5">
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 40 40" fill="none"><rect x="4" y="8" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><rect x="22" y="22" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M18 13h4v14h-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div>
+            <h4>Decentralized Network</h4>
+            <p>No single point of failure — AI inference is distributed across a global network of TEE-secured nodes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: Comparison Table Section -->
+  <section id="comparison" class="section section-gradient">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Comparison</span>
+        <h2>TEEs vs. <span class="gradient-text">Other Approaches</span></h2>
+        <p class="section-description">
+          See how TEE-based verification compares to other methods for 
+          secure and verifiable AI inference.
+        </p>
+      </div>
+      <div class="comparison-table-wrap reveal">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th class="highlight-col">
+                <span class="table-badge">Recommended</span>
+                TEE (OpenGradient)
+              </th>
+              <th>ZKML</th>
+              <th>Optimistic</th>
+              <th>Centralized API</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Privacy</td>
+              <td class="highlight-col"><span class="check">✅</span> Full enclave privacy</td>
+              <td><span class="check">✅</span> ZK proofs</td>
+              <td><span class="cross">❌</span> Visible to validators</td>
+              <td><span class="cross">❌</span> Provider sees all</td>
+            </tr>
+            <tr>
+              <td>Verification</td>
+              <td class="highlight-col"><span class="check">✅</span> Hardware attestation</td>
+              <td><span class="check">✅</span> Math proof</td>
+              <td><span class="warn">⚠️</span> Challenge window</td>
+              <td><span class="cross">❌</span> Trust required</td>
+            </tr>
+            <tr>
+              <td>Performance</td>
+              <td class="highlight-col"><span class="check">✅</span> Near-native speed</td>
+              <td><span class="cross">❌</span> Very slow</td>
+              <td><span class="check">✅</span> Fast execution</td>
+              <td><span class="check">✅</span> Fast</td>
+            </tr>
+            <tr>
+              <td>Cost</td>
+              <td class="highlight-col"><span class="check">✅</span> Low overhead</td>
+              <td><span class="cross">❌</span> High compute cost</td>
+              <td><span class="check">✅</span> Low cost</td>
+              <td><span class="check">✅</span> Pay per call</td>
+            </tr>
+            <tr>
+              <td>Model Support</td>
+              <td class="highlight-col"><span class="check">✅</span> Any model</td>
+              <td><span class="warn">⚠️</span> Limited models</td>
+              <td><span class="check">✅</span> Any model</td>
+              <td><span class="check">✅</span> Any model</td>
+            </tr>
+            <tr>
+              <td>Decentralized</td>
+              <td class="highlight-col"><span class="check">✅</span> Fully decentralized</td>
+              <td><span class="check">✅</span> Decentralized</td>
+              <td><span class="check">✅</span> Decentralized</td>
+              <td><span class="cross">❌</span> Centralized</td>
+            </tr>
+            <tr>
+              <td>On-Chain Proof</td>
+              <td class="highlight-col"><span class="check">✅</span> Attestation anchored</td>
+              <td><span class="check">✅</span> ZK proof on-chain</td>
+              <td><span class="warn">⚠️</span> Delayed finality</td>
+              <td><span class="cross">❌</span> No proof</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: Use Cases Section -->
+  <section id="use-cases" class="section">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Applications</span>
+        <h2>Real-World <span class="gradient-text">Use Cases</span></h2>
+        <p class="section-description">
+          OpenGradient TEEs power a diverse range of applications across DeFi, healthcare, and enterprise AI.
+        </p>
+      </div>
+      <div class="use-cases-grid">
+        <div class="use-case-card reveal">
+          <div class="use-case-number">01</div>
+          <div class="use-case-icon">💰</div>
+          <h4>DeFi Risk Assessment</h4>
+          <p>AI-powered risk models evaluate DeFi positions inside TEEs — ensuring scoring algorithms can't be gamed or front-run.</p>
+          <div class="use-case-tags">
+            <span>DeFi</span><span>Risk</span><span>Privacy</span>
+          </div>
+        </div>
+        <div class="use-case-card reveal delay-1">
+          <div class="use-case-number">02</div>
+          <div class="use-case-icon">🏥</div>
+          <h4>Private Medical AI</h4>
+          <p>Patient data never leaves the enclave. Diagnostic AI models run on sensitive health records with full HIPAA-grade privacy.</p>
+          <div class="use-case-tags">
+            <span>Healthcare</span><span>HIPAA</span><span>Privacy</span>
+          </div>
+        </div>
+        <div class="use-case-card reveal delay-2">
+          <div class="use-case-number">03</div>
+          <div class="use-case-icon">🤖</div>
+          <h4>Autonomous AI Agents</h4>
+          <p>Deploy AI agents that autonomously execute trades and decisions with verifiable, tamper-proof logic attestations.</p>
+          <div class="use-case-tags">
+            <span>Agents</span><span>Autonomy</span><span>Verification</span>
+          </div>
+        </div>
+        <div class="use-case-card reveal delay-3">
+          <div class="use-case-number">04</div>
+          <div class="use-case-icon">🔐</div>
+          <h4>Confidential Smart Contracts</h4>
+          <p>Smart contracts that execute AI inference with hidden inputs and outputs — perfect for sealed-bid auctions and private voting.</p>
+          <div class="use-case-tags">
+            <span>Contracts</span><span>Confidential</span><span>Blockchain</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get Started Section -->
+  <section id="get-started" class="section section-gradient">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">Developer Guide</span>
+        <h2><span class="gradient-text">Get Started</span> with OpenGradient</h2>
+        <p class="section-description">
+          Integrate TEE-secured AI inference into your application in minutes 
+          using OpenGradient's Python SDK.
+        </p>
+      </div>
+
+      <div class="code-showcase reveal">
+        <div class="code-tabs">
+          <button class="code-tab active" data-tab="install">Install</button>
+          <button class="code-tab" data-tab="inference">LLM Inference</button>
+          <button class="code-tab" data-tab="verify">Verify Attestation</button>
+        </div>
+
+        <div class="code-panel active" id="tab-install">
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Terminal</span>
+              <button class="copy-btn" data-code="install-code">Copy</button>
+            </div>
+            <pre><code id="install-code"><span class="code-comment"># Install the OpenGradient SDK</span>
+pip install opengradient
+
+<span class="code-comment"># Set your API key</span>
+<span class="code-keyword">export</span> OPENGRADIENT_API_KEY=<span class="code-string">"your-api-key"</span></code></pre>
+          </div>
+        </div>
+
+        <div class="code-panel" id="tab-inference">
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Python</span>
+              <button class="copy-btn" data-code="inference-code">Copy</button>
+            </div>
+            <pre><code id="inference-code"><span class="code-keyword">import</span> opengradient <span class="code-keyword">as</span> og
+
+<span class="code-comment"># Initialize the client with TEE mode</span>
+client = og.OpenGradient(
+    mode=og.InferenceMode.TEE,
+    api_key=<span class="code-string">"your-api-key"</span>
+)
+
+<span class="code-comment"># Run a private LLM chat request</span>
+response = client.chat.completions.create(
+    model=<span class="code-string">"og-llama-3.1-8b"</span>,
+    messages=[
+        {<span class="code-string">"role"</span>: <span class="code-string">"user"</span>,
+         <span class="code-string">"content"</span>: <span class="code-string">"Explain DeFi risks"</span>}
+    ],
+    tee_attestation=<span class="code-keyword">True</span>
+)
+
+<span class="code-builtin">print</span>(response.choices[<span class="code-number">0</span>].message.content)
+<span class="code-builtin">print</span>(response.attestation)  <span class="code-comment"># Cryptographic proof</span></code></pre>
+          </div>
+        </div>
+
+        <div class="code-panel" id="tab-verify">
+          <div class="code-block">
+            <div class="code-header">
+              <span class="code-lang">Python</span>
+              <button class="copy-btn" data-code="verify-code">Copy</button>
+            </div>
+            <pre><code id="verify-code"><span class="code-comment"># Verify a TEE attestation on-chain</span>
+<span class="code-keyword">from</span> opengradient <span class="code-keyword">import</span> verify
+
+result = verify.attestation(
+    attestation=response.attestation,
+    chain=<span class="code-string">"ethereum"</span>,
+    contract=<span class="code-string">"0x1234...abcd"</span>
+)
+
+<span class="code-keyword">if</span> result.is_valid:
+    <span class="code-builtin">print</span>(<span class="code-string">"✅ Attestation verified on-chain!"</span>)
+    <span class="code-builtin">print</span>(<span class="code-string">f"Model: <span class="code-number">{result.model_hash}</span>"</span>)
+    <span class="code-builtin">print</span>(<span class="code-string">f"Enclave: <span class="code-number">{result.enclave_id}</span>"</span>)
+<span class="code-keyword">else</span>:
+    <span class="code-builtin">print</span>(<span class="code-string">"❌ Attestation failed verification"</span>)</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="sdk-links reveal">
+        <a href="https://github.com/OpenGradient/sdk" target="_blank" class="sdk-link">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          GitHub SDK
+        </a>
+        <a href="https://docs.opengradient.ai/" target="_blank" class="sdk-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/><path d="M8 7h8M8 11h6"/></svg>
+          Documentation
+        </a>
+        <a href="https://hub.opengradient.ai/" target="_blank" class="sdk-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          Model Hub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW: FAQ Section -->
+  <section id="faq" class="section">
+    <div class="section-container">
+      <div class="section-header reveal">
+        <span class="section-tag">FAQ</span>
+        <h2>Frequently Asked <span class="gradient-text">Questions</span></h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal">
+          <button class="faq-question">
+            <span>What hardware supports TEEs in the OpenGradient network?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>OpenGradient supports Intel SGX, Intel TDX, AMD SEV-SNP, and NVIDIA H100 Confidential Computing. Our network automatically routes requests to nodes with the appropriate hardware.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal delay-1">
+          <button class="faq-question">
+            <span>How is this different from just using HTTPS?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>HTTPS encrypts data in transit, but the server operator can still access your data at rest and during processing. TEEs protect data <strong>during computation</strong> — even the node operator running the server cannot see your prompts, model weights, or responses.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal delay-2">
+          <button class="faq-question">
+            <span>Can I use my own custom models with TEE inference?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! You can upload custom models to the <a href="https://hub.opengradient.ai/" target="_blank">OpenGradient Model Hub</a> and run them inside TEE enclaves. Your model weights remain encrypted and invisible to node operators.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal delay-3">
+          <button class="faq-question">
+            <span>What is the performance overhead of running in a TEE?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>TEE overhead is minimal — typically 2-5% compared to native execution. Unlike ZKML which can be 1000x+ slower, TEEs run at near-native speed because the isolation is handled by hardware, not cryptographic computation.</p>
+          </div>
+        </div>
+        <div class="faq-item reveal delay-4">
+          <button class="faq-question">
+            <span>How does OpenGradient integrate with EigenLayer?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>OpenGradient partners with EigenLayer to provide economic security for TEE attestations. Node operators stake assets as collateral, creating an economic incentive layer on top of hardware-based security. <a href="https://www.opengradient.ai/blog/opengradient-partners-with-eigenlayer" target="_blank">Read more →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section cta-section">
+    <div class="section-container">
+      <div class="cta-content reveal">
+        <h2>Ready to Build <span class="gradient-text">Trustless AI</span>?</h2>
+        <p>Join the OpenGradient ecosystem and deploy private, verifiable AI on the blockchain today.</p>
+        <div class="cta-actions">
+          <a href="https://www.opengradient.ai/" target="_blank" class="btn btn-primary btn-lg">
+            Visit OpenGradient
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </a>
+          <a href="https://www.opengradient.ai/blog/introducing-opengradient" target="_blank" class="btn btn-secondary btn-lg">
+            Read the Blog
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 4C20 4 14 8 10 12C6 16 4 20 4 20C4 20 8 26 12 30C16 34 20 36 20 36C20 36 26 32 30 28C34 24 36 20 36 20C36 20 32 14 28 10C24 6 20 4 20 4Z" stroke="currentColor" stroke-width="2.2" fill="none"/>
+              <ellipse cx="20" cy="20" rx="10" ry="16" stroke="currentColor" stroke-width="2.2" fill="none" transform="rotate(45 20 20)"/>
+              <ellipse cx="20" cy="20" rx="10" ry="16" stroke="currentColor" stroke-width="2.2" fill="none" transform="rotate(-45 20 20)"/>
+              <circle cx="20" cy="20" r="3.5" fill="currentColor"/>
+            </svg>
+            <span>OpenGradient</span>
+          </a>
+          <p class="footer-tagline">Secure, verifiable, and private AI inference for the decentralized web.</p>
+          <div class="social-links">
+            <a href="https://x.com/OpenGradient" target="_blank" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://github.com/OpenGradient/sdk" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+            <a href="https://docs.opengradient.ai/" target="_blank" aria-label="Documentation">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="https://www.opengradient.ai/" target="_blank">Official Website</a>
+          <a href="https://hub.opengradient.ai/" target="_blank">Model Hub</a>
+          <a href="https://docs.opengradient.ai/" target="_blank">Documentation</a>
+          <a href="https://github.com/OpenGradient/sdk" target="_blank">GitHub SDK</a>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <a href="https://www.opengradient.ai/blog/introducing-opengradient" target="_blank">Introduction Blog</a>
+          <a href="https://www.opengradient.ai/blog/opengradient-partners-with-eigenlayer" target="_blank">Partnership & Security</a>
+          <a href="https://docs.opengradient.ai/" target="_blank">Guides & Tutorials</a>
+        </div>
+        <div class="footer-col">
+          <h4>Stay Updated</h4>
+          <p class="footer-newsletter-text">Get the latest on TEE-secured AI and OpenGradient updates.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" required id="newsletterEmail" />
+            <button type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </form>
+          <a href="mailto:team@opengradient.ai" class="footer-email">team@opengradient.ai</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 OpenGradient. All rights reserved.</p>
+        <p>Built for the decentralized future.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top button -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
