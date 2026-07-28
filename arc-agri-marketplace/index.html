@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KrishiArc | Bangladesh's Web3 Agricultural Marketplace</title>
+  <meta name="description" content="A decentralized marketplace connecting Bangladeshi farmers and buyers directly using USDC payments via Arc. Direct sales, secure payments, and sub-second finality.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- App Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <img src="assets/logo.png" alt="Arc Logo">
+        <div class="logo-text">Krishi<span>Arc</span></div>
+      </a>
+      
+      <ul class="nav-menu">
+        <li><a href="#marketplace" class="nav-link active" id="nav-market-link">Marketplace</a></li>
+        <li><a href="#dashboard" class="nav-link" id="nav-dash-link">Farmer Dashboard</a></li>
+        <li><a href="#services" class="nav-link" id="nav-services-link">Advisory & Ledger</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <span class="ledger-network" id="network-indicator">Disconnected</span>
+        <button class="btn btn-wallet" id="connect-wallet-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12V7c0-1.1-.9-2-2-2H5c-1.11 0-2 .9-2 2v10c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-2"></path>
+            <path d="M16 12h5v4h-5z"></path>
+          </svg>
+          <span id="wallet-btn-text">Connect Wallet</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <!-- Floating decorative elements to emphasize 3D -->
+    <div class="floating-element float-coin" title="Native USDC Gas Token">USDC</div>
+    <div class="floating-element float-leaf"></div>
+    <div class="floating-element float-paddy"></div>
+    
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Arc Payments Infrastructure
+        </div>
+        <h1 class="hero-title">
+          Empowering Farmers via<br>
+          <span class="gradient-text">On-chain USDC Payments</span>
+        </h1>
+        <p class="hero-description">
+          KrishiArc bridges the gap between Bangladeshi farmers and buyers. List fresh crops, trade directly, and process instant digital payments using USDC via Arc Testnet. Experience sub-second finality with zero volatile gas fees.
+        </p>
+        <div class="hero-buttons">
+          <a href="#marketplace" class="btn btn-primary">
+            Explore Marketplace
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"></path>
+            </svg>
+          </a>
+          <a href="#dashboard" class="btn btn-secondary">Farmer Dashboard</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-number">0.9s</span>
+            <span class="stat-label">Arc Finality Time</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">USDC</span>
+            <span class="stat-label">Stable Native Gas</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Direct Trade Records</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Interactive 3D Mockup Device -->
+      <div class="hero-visual">
+        <div class="mockup-3d">
+          <div class="clay-device" id="device-preview">
+            <div class="device-header">
+              <span>KrishiArc Mobile</span>
+              <span>100% Secure</span>
+            </div>
+            <div class="device-screen">
+              <div class="screen-card">
+                <div class="flex">
+                  <span class="crop-badge">Organic Jute</span>
+                  <span class="crop-price">45.00 USDC</span>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 2px;">Farmer: Mohammad R. (Dhaka)</div>
+                <div style="font-size: 10px; color: var(--text-light);">Est. Delivery: 24h</div>
+                <div class="checkout-button-demo" id="device-buy-demo">Pay via Arc Payments</div>
+              </div>
+              <div class="payment-success-indicator" id="device-success-demo" style="display: none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <div>USDC Payment Complete!</div>
+                <div style="font-size: 8px; color: var(--text-secondary); margin-top: 2px; font-family: monospace;">Tx: 0x8a92...cf13</div>
+              </div>
+              <div style="text-align: center; font-size: 9px; color: var(--text-light);">
+                Chain ID: 5042002 (Arc)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marketplace Section -->
+  <section id="marketplace" class="section">
+    <div class="container">
+      <h2 class="section-title">Fresh Agricultural Produce Marketplace</h2>
+      <p class="section-subtitle">Connect directly with Bangladeshi farmers. Filter by location, crop type, and pay securely using on-chain digital currency.</p>
+      
+      <!-- Search and Filter Bar -->
+      <div class="filters-bar">
+        <div class="search-input-wrapper">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" class="search-input" id="search-crop-input" placeholder="Search crops (e.g. Rice, Jute, Mango, Tea)...">
+        </div>
+        
+        <div class="filter-selects">
+          <select class="filter-select" id="location-filter">
+            <option value="all">All Locations</option>
+            <option value="Dhaka">Dhaka</option>
+            <option value="Rajshahi">Rajshahi (Mango Capital)</option>
+            <option value="Rangpur">Rangpur</option>
+            <option value="Sylhet">Sylhet (Tea Estates)</option>
+            <option value="Chittagong">Chittagong</option>
+            <option value="Barisal">Barisal</option>
+          </select>
+          
+          <select class="filter-select" id="category-filter">
+            <option value="all">All Categories</option>
+            <option value="Grains">Grains (Rice, Wheat)</option>
+            <option value="Fibers">Fibers (Jute)</option>
+            <option value="Fruits">Fruits (Mango, Jackfruit)</option>
+            <option value="Beverages">Beverages (Tea)</option>
+            <option value="Vegetables">Vegetables</option>
+          </select>
+        </div>
+      </div>
+      
+      <!-- Products Grid -->
+      <div class="product-grid" id="market-product-grid">
+        <!-- Products will be dynamically populated here by script.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Farmer Dashboard Section -->
+  <section id="dashboard" class="section" style="background: rgba(16, 185, 129, 0.02); border-top: 1px solid rgba(16, 185, 129, 0.05); border-bottom: 1px solid rgba(16, 185, 129, 0.05);">
+    <div class="container">
+      <h2 class="section-title">Farmer Management Dashboard</h2>
+      <p class="section-subtitle">List new harvests, manage active buy orders, and check your on-chain earnings ledger.</p>
+      
+      <div class="dashboard-grid">
+        <!-- New Harvest Form -->
+        <div class="dashboard-card">
+          <h3 class="dashboard-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            List New Harvest
+          </h3>
+          <form id="list-crop-form">
+            <div class="form-group">
+              <label class="form-label" for="crop-name">Crop / Product Name</label>
+              <input type="text" class="form-control" id="crop-name" placeholder="e.g. Organic Rajshahi Fazli Mango" required>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="crop-category">Category</label>
+                <select class="form-control" id="crop-category">
+                  <option value="Grains">Grains</option>
+                  <option value="Fibers">Fibers</option>
+                  <option value="Fruits">Fruits</option>
+                  <option value="Beverages">Beverages</option>
+                  <option value="Vegetables">Vegetables</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="crop-location">Farmer Location</label>
+                <select class="form-control" id="crop-location">
+                  <option value="Dhaka">Dhaka</option>
+                  <option value="Rajshahi">Rajshahi</option>
+                  <option value="Rangpur">Rangpur</option>
+                  <option value="Sylhet">Sylhet</option>
+                  <option value="Chittagong">Chittagong</option>
+                  <option value="Barisal">Barisal</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="crop-price">Price (USDC)</label>
+                <input type="number" step="0.01" class="form-control" id="crop-price" placeholder="e.g. 15.50" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="crop-quantity">Quantity (kg / maund)</label>
+                <input type="text" class="form-control" id="crop-quantity" placeholder="e.g. 50 kg" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="crop-desc">Harvest Description</label>
+              <textarea class="form-control" id="crop-desc" placeholder="Details about harvest date, pesticide usage, organic certifications..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">List Harvest on Blockchain</button>
+          </form>
+        </div>
+        
+        <!-- Live Farmer Stats & Orders -->
+        <div class="dashboard-card">
+          <h3 class="dashboard-title">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="9" y1="3" x2="9" y2="21"></line>
+            </svg>
+            Harvest Listings & Active Orders
+          </h3>
+          
+          <!-- Quick Stats Panel -->
+          <div class="stats-summary">
+            <div class="stat-mini-card">
+              <div class="stat-mini-val" id="farmer-total-earnings">0.00 USDC</div>
+              <div class="stat-mini-lbl">Total Earnings</div>
+            </div>
+            <div class="stat-mini-card">
+              <div class="stat-mini-val" id="farmer-listings-count">6</div>
+              <div class="stat-mini-lbl">Active Listings</div>
+            </div>
+            <div class="stat-mini-card">
+              <div class="stat-mini-val" id="farmer-orders-count">0</div>
+              <div class="stat-mini-lbl">Completed Sales</div>
+            </div>
+          </div>
+          
+          <!-- Sales Orders List -->
+          <h4 style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--text-secondary);">Recent Sales Orders via Arc</h4>
+          <div class="orders-list" id="dashboard-orders-list">
+            <!-- Dynamic sales orders will be loaded here -->
+            <div style="text-align: center; color: var(--text-light); padding: 24px; font-size: 13px;">
+              No sales orders received yet. Items purchased in the marketplace will reflect here immediately.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI & Ledger Split Panels -->
+  <section id="services" class="section">
+    <div class="container tools-grid">
+      <!-- AI Krishi Advisory Assistant -->
+      <div class="assistant-box">
+        <h3 class="dashboard-title" style="border-bottom: 2px solid var(--primary-light);">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          AI Krishi Assistant (Advisory)
+        </h3>
+        
+        <div class="chat-history" id="chat-history-container">
+          <div class="chat-msg msg-bot">
+            আসসালামু আলাইকুম! I am your AI Krishi Assistant. Ask me anything about crop cultivation, weather alerts, pricing updates, or how to claim USDC from the Circle faucet.
+          </div>
+        </div>
+        
+        <div class="chat-quick-actions">
+          <button class="quick-action-btn" data-query="How to protect Rice crops from blast disease?">Rice Blast Disease</button>
+          <button class="quick-action-btn" data-query="Best time to harvest Jute in Rangpur district?">Jute Harvest Window</button>
+          <button class="quick-action-btn" data-query="How do I get USDC from the Circle Faucet to pay gas?">Circle USDC Faucet</button>
+          <button class="quick-action-btn" data-query="Explain why Arc Payments doesn't require ETH for gas.">Arc Gas Model</button>
+        </div>
+        
+        <div class="chat-input-row">
+          <input type="text" class="form-control" id="chat-input-field" placeholder="Ask your agriculture or payment question...">
+          <button class="btn btn-primary" id="chat-send-btn">Send</button>
+        </div>
+      </div>
+      
+      <!-- Live Block Ledger Visualizer (Arcscan interface) -->
+      <div class="ledger-box">
+        <div class="ledger-header">
+          <h3 style="font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 8px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+              <line x1="6" y1="10" x2="6" y2="14"></line>
+              <line x1="18" y1="10" x2="18" y2="14"></line>
+            </svg>
+            Arc Testnet Ledger Explorer
+          </h3>
+          <span class="ledger-network">Chain ID: 5042002</span>
+        </div>
+        
+        <div class="ledger-list" id="ledger-entries-container">
+          <!-- Blockchain block logs will slide in here in real time -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: white; border-top: 1px solid rgba(16, 185, 129, 0.08); padding: 40px 0; text-align: center;">
+    <div class="container">
+      <div style="font-family: var(--font-display); font-weight: 800; font-size: 20px; margin-bottom: 12px;">
+        Krishi<span style="color: var(--primary);">Arc</span>
+      </div>
+      <p style="font-size: 13px; color: var(--text-secondary); max-width: 480px; margin: 0 auto 20px auto;">
+        Secure on-chain marketplace for agricultural trade in Bangladesh. Built using Arc Payments infrastructure with stable USDC gas transactions.
+      </p>
+      <div style="font-size: 12px; color: var(--text-light);">
+        &copy; 2026 KrishiArc. Connected to Arc Testnet. Explorer: <a href="https://testnet.arcscan.app/" target="_blank" style="color: var(--secondary); text-decoration: none; font-weight: 600;">testnet.arcscan.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Arc Checkout Modal Overlay -->
+  <div class="modal-overlay" id="checkout-modal">
+    <div class="modal-box">
+      <h3 class="modal-title">Pay via Arc Payments</h3>
+      
+      <div class="checkout-details-summary">
+        <div class="checkout-summary-row">
+          <span>Product:</span>
+          <span id="modal-product-name" style="font-weight: 700;">Organic Jute</span>
+        </div>
+        <div class="checkout-summary-row">
+          <span>Farmer:</span>
+          <span id="modal-farmer-name">Mohammad R.</span>
+        </div>
+        <div class="checkout-summary-row">
+          <span>Seller Address:</span>
+          <span id="modal-farmer-address" style="font-family: monospace; font-size: 11px; color: var(--text-secondary);">0x9a8f...d32a</span>
+        </div>
+        <div class="checkout-summary-row">
+          <span>Estimated Gas Fee (USDC):</span>
+          <span id="modal-gas-fee" style="color: var(--primary-dark); font-weight: 700;">0.0012 USDC</span>
+        </div>
+        <div class="checkout-summary-row">
+          <span>Total Payment:</span>
+          <span id="modal-total-payment" style="color: var(--secondary); font-weight: 800; font-size: 16px;">45.0012 USDC</span>
+        </div>
+      </div>
+      
+      <div class="checkout-steps">
+        <!-- Step 1: Wallet Verification -->
+        <div class="step-card" id="step-wallet">
+          <div class="step-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="step-check">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div class="step-spinner"></div>
+          </div>
+          <div class="step-text">
+            <div class="step-title">Connect Wallet</div>
+            <div class="step-desc" id="wallet-step-desc">Awaiting user authorization...</div>
+          </div>
+        </div>
+        
+        <!-- Step 2: Arc Network Config -->
+        <div class="step-card" id="step-network">
+          <div class="step-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="step-check">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div class="step-spinner"></div>
+          </div>
+          <div class="step-text">
+            <div class="step-title">Verify Arc Chain Network</div>
+            <div class="step-desc">Confirming Chain ID 5042002 & USDC Gas config...</div>
+          </div>
+        </div>
+        
+        <!-- Step 3: Transaction Finalization -->
+        <div class="step-card" id="step-tx">
+          <div class="step-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="step-check">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div class="step-spinner"></div>
+          </div>
+          <div class="step-text">
+            <div class="step-title">USDC Native Settlement</div>
+            <div class="step-desc">Broadcasting to blockchain (Sub-second finality)...</div>
+          </div>
+        </div>
+      </div>
+      
+      <div style="display: flex; gap: 12px; margin-top: 8px;">
+        <button class="btn btn-secondary" style="flex: 1;" id="modal-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" style="flex: 1.5;" id="modal-confirm-btn">Confirm & Sign</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

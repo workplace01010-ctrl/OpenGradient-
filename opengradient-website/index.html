@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGradient — Verifiable AI Inference On-Chain Oracle</title>
+  <meta name="description" content="Run multi-provider AI models with cryptographic proof via TEE. Every inference is verifiable. Every payment settles on-chain via x402." />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======= NAVIGATION ======= -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <img src="logo.png" alt="OpenGradient" />
+        OpenGradient
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#products">Products</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#developer">Developer</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="https://docs.opengradient.ai/" target="_blank" rel="noopener">Docs</a></li>
+        <li><a href="https://hub.opengradient.ai/" target="_blank" rel="noopener" class="nav-cta">Model Hub →</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">☰</button>
+    </div>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero" id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-grid-dots"></div>
+
+    <!-- Floating badges -->
+    <div class="hero-float">
+      <div class="hero-float-icon tee">🔐</div>
+      <div><strong>TEE Secured</strong><br/><small>Hardware-level isolation</small></div>
+    </div>
+    <div class="hero-float">
+      <div class="hero-float-icon chain">⛓️</div>
+      <div><strong>On-Chain Proof</strong><br/><small>Verifiable computation</small></div>
+    </div>
+    <div class="hero-float">
+      <div class="hero-float-icon verify">✓</div>
+      <div><strong>Cryptographic</strong><br/><small>Every inference proven</small></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Verifiable AI Infrastructure — Live on Testnet
+      </div>
+      <h1>
+        <span class="gradient-text">Verifiable AI Inference</span><br/>
+        On-Chain Oracle
+      </h1>
+      <p class="hero-subtitle">
+        Run multi-provider AI models with cryptographic proof via TEE. 
+        Every inference is verifiable. Every payment settles on-chain via x402.
+      </p>
+      <div class="hero-buttons">
+        <a href="https://hub.opengradient.ai/" target="_blank" rel="noopener" class="btn-primary">
+          Explore Model Hub →
+        </a>
+        <a href="https://docs.opengradient.ai/" target="_blank" rel="noopener" class="btn-secondary">
+          📖 Read Documentation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= STATS BAR ======= -->
+  <div class="stats-bar">
+    <div class="stats-container">
+      <div class="stat-item reveal">
+        <div class="stat-value">100+</div>
+        <div class="stat-label">AI Models Available</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-value">TEE</div>
+        <div class="stat-label">Cryptographic Proofs</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-value">x402</div>
+        <div class="stat-label">On-Chain Payments</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-value">5+</div>
+        <div class="stat-label">Products & Tools</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= PRODUCTS SECTION ======= -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">🚀 Ecosystem</div>
+        <h2 class="section-title">OpenGradient Product Suite</h2>
+        <p class="section-desc">A comprehensive ecosystem of AI-powered tools built on verifiable on-chain infrastructure.</p>
+      </div>
+      <div class="products-grid">
+        <!-- BitQuant -->
+        <a href="https://www.bitquant.io/" target="_blank" rel="noopener" class="product-card reveal">
+          <div class="product-icon bitquant">📊</div>
+          <h3>BitQuant</h3>
+          <p>AI-powered quantitative finance platform for crypto markets. Smart signals, automated strategies, and institutional-grade analytics.</p>
+          <div class="product-link">Visit BitQuant →</div>
+        </a>
+        <!-- MemSync -->
+        <a href="https://memsync.ai/" target="_blank" rel="noopener" class="product-card reveal">
+          <div class="product-icon memsync">🧠</div>
+          <h3>MemSync</h3>
+          <p>AI memory synchronization tool that learns from your browsing. Capture, organize, and surface relevant knowledge automatically.</p>
+          <div class="product-link">Visit MemSync →</div>
+        </a>
+        <!-- Twin.fun -->
+        <a href="https://www.twin.fun/" target="_blank" rel="noopener" class="product-card reveal">
+          <div class="product-icon twin">👥</div>
+          <h3>Twin.fun</h3>
+          <p>Create your AI digital twin. Build a personalised AI that thinks, speaks, and interacts like you — powered by verified inference.</p>
+          <div class="product-link">Visit Twin.fun →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FEATURES SECTION ======= -->
+  <section class="section section-alt" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">⚡ Core Technology</div>
+        <h2 class="section-title">Why OpenGradient?</h2>
+        <p class="section-desc">Built from the ground up for trust, transparency, and on-chain verifiability.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔐</div>
+          <h3>TEE-Based Execution</h3>
+          <p>Every AI model runs inside a Trusted Execution Environment (TEE), providing hardware-level isolation and tamper-proof computation.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">✅</div>
+          <h3>Verifiable Proofs</h3>
+          <p>Cryptographic attestations for every inference. You can independently verify that the right model produced the right output.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">⛓️</div>
+          <h3>On-Chain Settlement</h3>
+          <p>Payments via x402 protocol settle directly on-chain. No middlemen, no hidden fees — transparent and programmable.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🤖</div>
+          <h3>Multi-Provider Models</h3>
+          <p>Access GPT, Claude, and open-source models through a single API. Choose the best model for your use case.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🔌</div>
+          <h3>Simple SDK</h3>
+          <p>Get started with just a few lines of Python. Install the SDK, set your key, and start making verifiable AI inferences.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🌐</div>
+          <h3>Decentralized Network</h3>
+          <p>A permissionless network of TEE nodes ensures censorship resistance and high availability for all inference requests.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= TEE EXPLAINER ======= -->
+  <section class="section" id="tee">
+    <div class="container">
+      <div class="tee-section">
+        <div class="tee-visual reveal">
+          <div class="tee-diagram">
+            <div class="tee-ring"></div>
+            <div class="tee-ring"></div>
+            <div class="tee-ring"></div>
+            <div class="tee-center">🛡️</div>
+            <div class="tee-node">📥</div>
+            <div class="tee-node">📤</div>
+            <div class="tee-node">🔑</div>
+            <div class="tee-node">✓</div>
+          </div>
+        </div>
+        <div class="tee-info reveal">
+          <div class="section-label">🛡️ How It Works</div>
+          <h2>Trusted Execution<br/>Environment</h2>
+          <p>TEEs create an isolated enclave where AI models execute with full privacy. Even the host machine cannot inspect the computation.</p>
+          <div class="tee-steps">
+            <div class="tee-step">
+              <div class="tee-step-num">1</div>
+              <div>
+                <h4>Submit Prompt</h4>
+                <p>Send your prompt encrypted to the TEE enclave via the OpenGradient SDK.</p>
+              </div>
+            </div>
+            <div class="tee-step">
+              <div class="tee-step-num">2</div>
+              <div>
+                <h4>Secure Inference</h4>
+                <p>The model runs inside isolated hardware. No one can see or tamper with the process.</p>
+              </div>
+            </div>
+            <div class="tee-step">
+              <div class="tee-step-num">3</div>
+              <div>
+                <h4>Verify & Settle</h4>
+                <p>Get your result with a cryptographic proof. Payment settles on-chain via x402.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= DEVELOPER SECTION ======= -->
+  <section class="section section-alt" id="developer">
+    <div class="container">
+      <div class="code-section">
+        <div class="code-info reveal">
+          <div class="section-label">👩‍💻 For Developers</div>
+          <h2>Start Building in<br/>Minutes</h2>
+          <p>
+            The OpenGradient SDK gives you access to multi-provider AI models 
+            with verifiable execution and on-chain settlement — all from a few lines of Python.
+          </p>
+          <div class="code-links">
+            <a href="https://docs.opengradient.ai/" target="_blank" rel="noopener" class="btn-primary">
+              📖 Documentation
+            </a>
+            <a href="https://github.com/OpenGradient" target="_blank" rel="noopener" class="btn-secondary">
+              GitHub Repos
+            </a>
+          </div>
+        </div>
+        <div class="code-block reveal">
+          <div class="code-header">
+            <div class="code-dots"><span></span><span></span><span></span></div>
+            <span class="code-lang">python</span>
+          </div>
+          <div class="code-body">
+<pre><span class="comment"># Install: pip install opengradient</span>
+<span class="keyword">import</span> asyncio
+<span class="keyword">import</span> opengradient <span class="keyword">as</span> og
+
+llm = og.<span class="function">LLM</span>(
+    private_key=os.environ.<span class="function">get</span>(<span class="string">"OG_PRIVATE_KEY"</span>)
+)
+
+<span class="comment"># Approve OPG tokens for payment</span>
+llm.<span class="function">ensure_opg_approval</span>(opg_amount=<span class="number">5.0</span>)
+
+messages = [
+    {<span class="string">"role"</span>: <span class="string">"system"</span>, <span class="string">"content"</span>: <span class="string">"You are a DeFi analyst."</span>},
+    {<span class="string">"role"</span>: <span class="string">"user"</span>, <span class="string">"content"</span>: <span class="string">"Analyze ETH trends."</span>}
+]
+
+result = asyncio.<span class="function">run</span>(llm.<span class="function">chat</span>(
+    model=og.TEE_LLM.GPT_5,
+    messages=messages,
+    max_tokens=<span class="number">256</span>
+))
+
+<span class="function">print</span>(<span class="string">f"Response: {result.chat_output['content']}"</span>)
+<span class="function">print</span>(<span class="string">f"Payment: {result.payment_hash}"</span>)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= COMMUNITY & LINKS SECTION ======= -->
+  <section class="section" id="community">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-label">🔗 Connect</div>
+        <h2 class="section-title">Community & Resources</h2>
+        <p class="section-desc">Join the OpenGradient community and explore all official resources.</p>
+      </div>
+      <div class="links-grid">
+        <!-- Row 1 -->
+        <a href="https://www.opengradient.ai/" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon docs">🌐</div>
+          <div>
+            <h4>Official Website</h4>
+            <span>opengradient.ai</span>
+          </div>
+        </a>
+        <a href="https://x.com/OpenGradient" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon twitter">𝕏</div>
+          <div>
+            <h4>X (Twitter)</h4>
+            <span>@OpenGradient</span>
+          </div>
+        </a>
+        <a href="https://x.com/i/communities/1978779669693362400" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon community">👥</div>
+          <div>
+            <h4>X Community</h4>
+            <span>Join the community</span>
+          </div>
+        </a>
+        <a href="https://discord.com/invite/2t5sx5BCpB" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon discord">💬</div>
+          <div>
+            <h4>Discord</h4>
+            <span>Join Server</span>
+          </div>
+        </a>
+        <!-- Row 2 -->
+        <a href="https://github.com/OpenGradient" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon github">⚙️</div>
+          <div>
+            <h4>GitHub</h4>
+            <span>Open Source Repos</span>
+          </div>
+        </a>
+        <a href="https://github.com/OpenGradient/BitQuant-Subnet" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon github">🔗</div>
+          <div>
+            <h4>BitQuant Subnet</h4>
+            <span>GitHub Repository</span>
+          </div>
+        </a>
+        <a href="https://docs.opengradient.ai/" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon docs">📖</div>
+          <div>
+            <h4>Technical Docs</h4>
+            <span>docs.opengradient.ai</span>
+          </div>
+        </a>
+        <a href="https://hub.opengradient.ai/" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon hub">🧩</div>
+          <div>
+            <h4>Model Hub</h4>
+            <span>hub.opengradient.ai</span>
+          </div>
+        </a>
+        <!-- Row 3 -->
+        <a href="https://www.linkedin.com/company/opengradientlabs/" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon linkedin">💼</div>
+          <div>
+            <h4>LinkedIn</h4>
+            <span>OpenGradient Labs</span>
+          </div>
+        </a>
+        <a href="https://www.opengradient.ai/blog" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon blog">📝</div>
+          <div>
+            <h4>Blog</h4>
+            <span>Latest Updates</span>
+          </div>
+        </a>
+        <a href="https://opengradient.medium.com/" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon medium">📰</div>
+          <div>
+            <h4>Medium</h4>
+            <span>Articles & Insights</span>
+          </div>
+        </a>
+        <a href="https://chromewebstore.google.com/detail/memsync/ekhglfoplnmigdhkifhegcdjmjkbljom" target="_blank" rel="noopener" class="link-card reveal">
+          <div class="link-icon chrome">🔌</div>
+          <div>
+            <h4>MemSync Extension</h4>
+            <span>Chrome Web Store</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CTA SECTION ======= -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-section reveal">
+        <h2>Ready to Build Verifiable AI?</h2>
+        <p>Start making on-chain AI inferences with cryptographic proof today. Join thousands of developers building on OpenGradient.</p>
+        <div class="cta-buttons">
+          <a href="https://docs.opengradient.ai/" target="_blank" rel="noopener" class="btn-white">
+            📖 Read the Docs
+          </a>
+          <a href="https://discord.com/invite/2t5sx5BCpB" target="_blank" rel="noopener" class="btn-outline-white">
+            💬 Join Discord
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <img src="logo.png" alt="OpenGradient" />
+          OpenGradient
+        </a>
+        <p>Verifiable AI inference on-chain. Every model run is cryptographically proven, and every payment settles transparently.</p>
+        <div class="footer-socials">
+          <a href="https://x.com/OpenGradient" target="_blank" rel="noopener" class="footer-social" title="X (Twitter)">𝕏</a>
+          <a href="https://discord.com/invite/2t5sx5BCpB" target="_blank" rel="noopener" class="footer-social" title="Discord">💬</a>
+          <a href="https://github.com/OpenGradient" target="_blank" rel="noopener" class="footer-social" title="GitHub">⚙️</a>
+          <a href="https://www.linkedin.com/company/opengradientlabs/" target="_blank" rel="noopener" class="footer-social" title="LinkedIn">💼</a>
+          <a href="https://opengradient.medium.com/" target="_blank" rel="noopener" class="footer-social" title="Medium">📰</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <a href="https://www.bitquant.io/" target="_blank" rel="noopener">BitQuant</a>
+        <a href="https://memsync.ai/" target="_blank" rel="noopener">MemSync</a>
+        <a href="https://www.twin.fun/" target="_blank" rel="noopener">Twin.fun</a>
+        <a href="https://hub.opengradient.ai/" target="_blank" rel="noopener">Model Hub</a>
+        <a href="https://chromewebstore.google.com/detail/memsync/ekhglfoplnmigdhkifhegcdjmjkbljom" target="_blank" rel="noopener">MemSync Extension</a>
+      </div>
+      <div class="footer-col">
+        <h4>Developers</h4>
+        <a href="https://docs.opengradient.ai/" target="_blank" rel="noopener">Documentation</a>
+        <a href="https://github.com/OpenGradient" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/OpenGradient/BitQuant-Subnet" target="_blank" rel="noopener">BitQuant Subnet</a>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <a href="https://x.com/OpenGradient" target="_blank" rel="noopener">X (Twitter)</a>
+        <a href="https://x.com/i/communities/1978779669693362400" target="_blank" rel="noopener">X Community</a>
+        <a href="https://discord.com/invite/2t5sx5BCpB" target="_blank" rel="noopener">Discord</a>
+        <a href="https://www.opengradient.ai/blog" target="_blank" rel="noopener">Blog</a>
+        <a href="https://opengradient.medium.com/" target="_blank" rel="noopener">Medium</a>
+        <a href="https://www.linkedin.com/company/opengradientlabs/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 OpenGradient. Verifiable AI for everyone.</span>
+      <span>
+        <a href="https://www.opengradient.ai/" target="_blank" rel="noopener">opengradient.ai</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- ======= BACK TO TOP ======= -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
